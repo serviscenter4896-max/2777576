@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFix — Сервісний центр</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --warning: #ca8a04;
+            --danger: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Навігація */
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg);
+        }
+
+        .btn-danger {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: #fecaca;
+        }
+
+        /* Контейнери сторінок */
+        .view {
+            display: none;
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        /* Головна сторінка */
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: var(--surface);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            margin-bottom: 2.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .price {
+            display: inline-block;
+            margin-top: 1rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* Форми (Вхід / Реєстрація) */
+        .auth-box {
+            max-width: 420px;
+            margin: 3rem auto;
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 0.75rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+        }
+
+        /* Кабінет клієнта */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .order-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .badge {
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-new { background: #dbeafe; color: #1e40af; }
+        .status-work { background: #fef3c7; color: #92400e; }
+        .status-done { background: #dcfce7; color: #166534; }
+
+        .alert {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .alert-error { background: #fee2e2; color: var(--danger); }
+        .alert-success { background: #dcfce7; color: var(--success); }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайту -->
+    <header>
+        <div class="logo" onclick="showView('home')">🛠️ TechFix Сервіс</div>
+        <nav id="nav-guest">
+            <button class="btn btn-outline" onclick="showView('home')">Послуги</button>
+            <button class="btn btn-primary" onclick="showView('auth')">Кабінет клієнта</button>
+        </nav>
+        <nav id="nav-user" style="display: none;">
+            <span id="user-greeting" style="font-weight: 600; margin-right: 10px;"></span>
+            <button class="btn btn-outline" onclick="showView('dashboard')">Мої заявки</button>
+            <button class="btn btn-danger" onclick="logout()">Вийти</button>
+        </nav>
+    </header>
+
+    <!-- 1. ГОЛОВНА СТОРІНКА -->
+    <main id="view-home" class="view active">
+        <section class="hero">
+            <h1>Швидкий та надійний ремонт техніки</h1>
+            <p>Діагностика за 30 хвилин, гарантія до 12 місяців та онлайн-відстеження статусу ремонту в особистому кабінеті.</p>
+            <button class="btn btn-primary" onclick="handleOrderClick()">Оформити заявку на ремонт</button>
+        </section>
+
+        <h2 style="margin-bottom: 1.5rem;">Наші основні послуги</h2>
+        <div class="services-grid">
+            <div class="card">
+                <h3>📱 Ремонт смартфонів</h3>
+                <p>Заміна дисплеїв, акумуляторів, роз'ємів живлення та відновлення після потрапляння вологи.</p>
+                <span class="price">від 450 грн</span>
+            </div>
+            <div class="card">
+                <h3>💻 Ремонт ноутбуків</h3>
+                <p>Чистка системи охолодження, заміна термопасти, ремонт материнських плат та матриць.</p>
+                <span class="price">від 600 грн</span>
+            </div>
+            <div class="card">
+                <h3>🖥️ Налаштування ПЗ</h3>
+                <p>Встановлення ОС, видалення вірусів, відновлення втрачених даних та налаштування мережі.</p>
+                <span class="price">від 350 грн</span>
+            </div>
+            <div class="card">
+                <h3>🎮 Ремонт консолей</h3>
+                <p>Обслуговування PlayStation, Xbox та геймпадів, заміна стіків і HDMI-портів.</p>
+                <span class="price">від 500 грн</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- 2. СТОРІНКА ВХОДУ ТА РЕЄСТРАЦІЇ -->
+    <section id="view-auth" class="view">
+        <div class="auth-box">
+            <div class="tabs">
+                <div class="tab active" id="tab-login" onclick="switchAuthTab('login')">Вхід</div>
+                <div class="tab" id="tab-register" onclick="switchAuthTab('register')">Реєстрація</div>
+            </div>
+
+            <div id="auth-alert" class="alert alert-error"></div>
+
+            <!-- Форма входу -->
+            <form id="form-login" onsubmit="login(event)">
+                <div class="form-group">
+                    <label>Email або телефон</label>
+                    <input type="text" id="login-email" required placeholder="client@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+  </div>
